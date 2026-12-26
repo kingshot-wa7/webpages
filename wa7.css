@@ -6,4 +6,7 @@ img {
   max-width: 80%; 
   height: auto;
 }
-
+fieldset {
+  max-width: 80%; 
+  height: auto;
+}
