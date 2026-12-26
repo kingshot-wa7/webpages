@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラジオボタンで画像切り替え</title>
+<style>
+  body {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 0 16px;
+    font-family: sans-serif;
+    color: #222;
+    background: #fff;
+  }
+  h1 { font-size: 1.25rem; }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+  }
+  label { padding: 4px 0; cursor: pointer; }
+  #photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>ラジオボタンで画像切り替え</h1>
+
+<fieldset id="selector">
+  <legend>画像を選択</legend>
+  <label><input type="radio" name="image" value="sea" checked> 海</label>
+  <label><input type="radio" name="image" value="mountain"> 山</label>
+  <label><input type="radio" name="image" value="night"> 夜空</label>
+</fieldset>
+
+<img id="photo" src="" alt="">
+
+<script>
+  // サンプル用の画像(SVG)を作る関数。自分の画像を使う場合は不要です。
+  function sample(shapes) {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">' + shapes + '</svg>';
+    return 'data:image/svg+xml,' + encodeURIComponent(svg);
+  }
+
+  // ラジオボタンの value と画像の対応表
+  // 自分の画像を使う場合は src を 'images/sea.jpg' のように書き換えます。
+  const images = {
+    sea: {
+      src: sample('<rect width="600" height="400" fill="#aee0f5"/><circle cx="460" cy="90" r="45" fill="#ffd54a"/><rect y="210" width="600" height="190" fill="#2583b8"/><path d="M230 230h140l-30 40h-80z" fill="#8a4b2a"/><path d="M300 100v120h-70z" fill="#fff"/><path d="M308 120v100h50z" fill="#f2f2f2"/>'),
+      alt: '海に浮かぶヨット'
+    },
+    mountain: {
+      src: sample('<rect width="600" height="400" fill="#d9ecf7"/><path d="M0 340L200 110L400 340z" fill="#7d93a6"/><path d="M200 340L390 70L600 340z" fill="#57707f"/><path d="M390 70L341 140L372 128L392 146L414 127L444 140z" fill="#fff"/><rect y="320" width="600" height="80" fill="#5d9a55"/>'),
+      alt: '雪をかぶった山'
+    },
+    night: {
+      src: sample('<rect width="600" height="400" fill="#16204a"/><circle cx="440" cy="110" r="55" fill="#ffe9a3"/><circle cx="465" cy="95" r="48" fill="#16204a"/><g fill="#fff"><circle cx="80" cy="70" r="4"/><circle cx="170" cy="150" r="3"/><circle cx="250" cy="60" r="4"/><circle cx="320" cy="180" r="3"/><circle cx="110" cy="230" r="3"/><circle cx="540" cy="210" r="4"/></g><path d="M0 340Q150 270 300 330T600 310V400H0z" fill="#0a1026"/>'),
+      alt: '三日月と星の夜空'
+    }
+  };
+
+  const selector = document.getElementById('selector');
+  const photo = document.getElementById('photo');
+
+  // 選択中のラジオボタンに合わせて画像を表示する
+  function updateImage() {
+    const key = selector.querySelector('input[name="image"]:checked').value;
+    photo.src = images[key].src;
+    photo.alt = images[key].alt;
+  }
+
+  selector.addEventListener('change', updateImage); // 選択が変わったとき
+  updateImage();                                    // 最初の表示
+</script>
+
+</body>
+</html>
