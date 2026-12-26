@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<link rel="stylesheet" href="wa7.css">
+<meta charset="UTF-8">
+<title>WA7用Webページ</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+</head>
+<body style="background-color:#EADDCC;">
+ <h1>KingShot WA7用のWebページ</h1>
+    <h2>三盟争覇</h2>
+    役割によって、チームを3つ（ブルー、オレンジ、レッド）に分ける<br>
+    ※この例は「自陣が左上エリアの場合」
+<!-- value に画像のパス、data-alt に画像の説明を書く -->
+<fieldset id="selector">
+  <legend>チームを選択</legend>
+  <label><input type="radio" name="image" value="teamblue.jpg" data-alt="チームブルー" checked> チームブルー</label>
+  <label><input type="radio" name="image" value="teamorange.jpg" data-alt="チームオレンジ"> チームオレンジ</label>
+  <label><input type="radio" name="image" value="teamred.jpg" data-alt="チームレッド"> チームレッド</label>
+</fieldset>
+<br>
+<img id="photo" src="images/teamblue.jpg" alt="チームブルー">
+
+<script>
+  const selector = document.getElementById('selector');
+  const photo = document.getElementById('photo');
+
+  // 選択中のラジオボタンに合わせて画像を表示する
+  function updateImage() {
+    const selected = selector.querySelector('input[name="image"]:checked');
+    photo.src = selected.value;
+    photo.alt = selected.dataset.alt;
+  }
+
+  selector.addEventListener('change', updateImage); // 選択が変わったとき
+  updateImage(); // 再読み込みで選択が残っていた場合にも画像を合わせる
+</script>
+
+</body>
+</html>
