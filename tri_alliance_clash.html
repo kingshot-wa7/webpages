@@ -47,25 +47,19 @@
 <img id="photo" src="" alt="">
 
 <script>
-  // サンプル用の画像(SVG)を作る関数。自分の画像を使う場合は不要です。
-  function sample(shapes) {
-    const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400">' + shapes + '</svg>';
-    return 'data:image/svg+xml,' + encodeURIComponent(svg);
-  }
-
   // ラジオボタンの value と画像の対応表
   // 自分の画像を使う場合は src を 'images/sea.jpg' のように書き換えます。
   const images = {
     sea: {
-      src: teamblue.jpg
+      src: 'teamblue.jpg'
       alt: '海に浮かぶヨット'
     },
     mountain: {
-      src: teamorange.jpg
+      src: 'teamorange.jpg'
       alt: '雪をかぶった山'
     },
     night: {
-      src: teamred.jpg
+      src: 'teamred.jpg'
       alt: '三日月と星の夜空'
     }
   };
