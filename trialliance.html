@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ラジオボタンで画像切り替え</title>
+<style>
+  body {
+    max-width: 480px;
+    margin: 40px auto;
+    padding: 0 16px;
+    font-family: sans-serif;
+    color: #222;
+    background: #fff;
+  }
+  h1 { font-size: 1.25rem; }
+  fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border: 1px solid #bbb;
+    border-radius: 8px;
+  }
+  label { padding: 4px 0; cursor: pointer; }
+  #photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border-radius: 8px;
+  }
+</style>
+</head>
+<body>
+
+<h1>ラジオボタンで画像切り替え</h1>
+
+<!-- value に画像のパス、data-alt に画像の説明を書く -->
+<fieldset id="selector">
+  <legend>画像を選択</legend>
+  <label><input type="radio" name="image" value="images/sea.jpg" data-alt="海に浮かぶヨット" checked> 海</label>
+  <label><input type="radio" name="image" value="images/mountain.jpg" data-alt="雪をかぶった山"> 山</label>
+  <label><input type="radio" name="image" value="images/night.jpg" data-alt="三日月と星の夜空"> 夜空</label>
+</fieldset>
+
+<img id="photo" src="images/sea.jpg" alt="海に浮かぶヨット">
+
+<script>
+  const selector = document.getElementById('selector');
+  const photo = document.getElementById('photo');
+
+  // 選択中のラジオボタンに合わせて画像を表示する
+  function updateImage() {
+    const selected = selector.querySelector('input[name="image"]:checked');
+    photo.src = selected.value;
+    photo.alt = selected.dataset.alt;
+  }
+
+  selector.addEventListener('change', updateImage); // 選択が変わったとき
+  updateImage(); // 再読み込みで選択が残っていた場合にも画像を合わせる
+</script>
+
+</body>
+</html>
